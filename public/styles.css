@@ -1,196 +1,319 @@
+/* ==========================================================================
+   VMM-01 — Stylesheet
+   Identity: pitch-black background, phosphor-green terminal palette.
+   Serif for statements, monospace for system output.
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ----------
+   Colors and fonts live here so the whole theme can be changed in one place. */
 :root {
-  --paper: #f3eee1;
-  --ink: #1d2a1f;
-  --green: #2f6b3c;
-  --green-deep: #1f4a29;
-  --mint: #cfe3c4;
-  --brass: #c9973b;
-  --red: #c4402f;
-  --line: rgba(29, 42, 31, 0.18);
-  --mono: "Space Mono", ui-monospace, monospace;
-  --serif: "Fraunces", Georgia, serif;
+  --bg: #050505;
+  --green: #00ff41;        /* primary text, borders, accents */
+  --green-dim: #008f11;    /* secondary text */
+  --green-deep: #0d3b16;   /* subtle grid and terminal lines */
+
+  --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", "Courier Prime", "Courier New", monospace;
+
+  --max-width: 960px;
+  --radius: 2px;
 }
 
-* { box-sizing: border-box; }
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Padding and borders never break widths. */
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(29, 42, 31, 0.08) 1px, transparent 0) 0 0 / 18px 18px,
-    var(--paper);
-  color: var(--ink);
-  font-family: var(--mono);
-  line-height: 1.6;
-  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
-a { color: inherit; }
+a {
+  color: var(--green);
+  text-decoration: none;
+}
 
-/* Topo */
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Visible keyboard focus: an accessibility best practice. */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* ---------- 3. Layout helpers ---------- */
+main,
+.topbar,
+.footer {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+section {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--green-deep);
+}
+
+/* ---------- 4. Top bar ---------- */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem clamp(1rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--green-deep);
 }
-.brand { font-weight: 700; letter-spacing: 0.15em; }
-.brand .dot { color: var(--brass); }
-.topbar nav { display: flex; gap: 1.5rem; font-size: 0.85rem; }
-.topbar nav a { text-decoration: none; border-bottom: 1px solid transparent; }
-.topbar nav a:hover { border-color: currentColor; }
 
-main { padding: 0 clamp(1rem, 5vw, 4rem); }
-
-/* Hero */
-.hero { max-width: 60rem; margin: 4rem auto 2rem; text-align: center; }
-.eyebrow {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  padding: 0.3rem 0.8rem;
-  border: 1px dashed var(--green);
-  color: var(--green);
+.brand {
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }
-h1 {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
-  line-height: 0.95;
-  margin: 1.25rem 0;
-  letter-spacing: -0.02em;
-}
-h1 em { color: var(--green); font-style: italic; }
-.lead { max-width: 36rem; margin: 0 auto; font-size: 1rem; }
 
-/* Máquina */
-.machine-wrap {
-  position: relative;
+.cursor {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.topbar nav {
   display: flex;
-  justify-content: center;
-  padding: 2rem 0 5rem;
+  gap: 1.25rem;
+  font-size: 0.9rem;
 }
-.machine {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 26rem);
-  background: linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  color: var(--paper);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.15),
-    0 0 0 4px var(--ink),
-    10px 12px 0 4px var(--ink);
-}
-.machine.shake { animation: shake 0.25s linear; }
 
-.machine-head { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.2em; }
-.led {
-  width: 0.7rem; height: 0.7rem; border-radius: 50%;
-  background: #4d3b1b;
-  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3);
-  transition: background 0.1s;
+/* ---------- 5. Hero ---------- */
+.eyebrow {
+  color: var(--green-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.led.on { background: #ffd35c; box-shadow: 0 0 12px #ffd35c; }
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--green-dim);
+}
+
+.lead {
+  max-width: 62ch;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+/* ---------- 6. Machine module ---------- */
+.machine {
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: #000;
+  box-shadow: 0 0 24px rgba(0, 255, 65, 0.08);
+}
+
+.machine-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--green-dim);
+  margin-bottom: 1.25rem;
+}
+
+/* Status LED: lights up briefly on each cycle (class toggled by script.js). */
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-deep);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.led.active {
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
 
 .display {
-  margin: 1rem 0;
-  background: #0e1a10;
-  border: 3px solid var(--ink);
-  border-radius: 0.5rem;
+  border: 1px solid var(--green-deep);
   padding: 1rem;
-  display: grid;
-  gap: 0.2rem;
-  text-align: right;
-  color: #9ef0a4;
-  text-shadow: 0 0 8px rgba(158, 240, 164, 0.5);
-}
-.display .label { font-size: 0.65rem; letter-spacing: 0.25em; opacity: 0.7; text-align: left; }
-.balance { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 700; word-break: break-all; }
-.display .sub { font-size: 0.75rem; opacity: 0.7; }
-
-.slot { display: flex; justify-content: center; margin: 1rem 0; }
-.slot-mouth {
-  width: 80%; height: 0.8rem;
-  background: var(--ink);
-  border-radius: 1rem;
-  box-shadow: inset 0 3px 4px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.2);
+  margin-bottom: 1.25rem;
 }
 
-.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.denom { grid-column: 1 / -1; display: grid; gap: 0.3rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.denom select {
-  font: inherit; font-size: 0.95rem;
-  padding: 0.6rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-button {
-  font: inherit;
-  font-weight: 700;
-  text-transform: uppercase;
+.label {
+  display: block;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
+  color: var(--green-dim);
+}
+
+.balance {
+  display: block;
+  font-size: clamp(1.8rem, 7vw, 2.75rem);
+  font-weight: 600;
+  margin: 0.25rem 0;
+  word-break: break-all;
+}
+
+.sub {
+  font-size: 0.85rem;
+  color: var(--green-dim);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.denom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--green-dim);
+  flex: 1 1 220px;
+}
+
+select,
+button {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--green);
+  background: #000;
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
   cursor: pointer;
-  border: 2px solid var(--ink);
-  border-radius: 0.5rem;
-  padding: 0.9rem 1rem;
-  box-shadow: 0 5px 0 var(--ink);
-  transition: transform 0.06s, box-shadow 0.06s;
 }
-button:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
-button:focus-visible, select:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
-.btn-print { background: var(--brass); color: var(--ink); }
-.btn-reset { background: var(--paper); color: var(--red); }
 
-/* Notas voando */
-.bills { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.bill {
-  position: absolute;
-  left: 50%; top: 52%;
-  width: 7rem; height: 3.2rem;
-  margin-left: -3.5rem;
-  background: var(--mint);
-  border: 2px solid var(--green-deep);
-  border-radius: 0.25rem;
+button:hover {
+  background: var(--green-deep);
+}
+
+/* The primary action is inverted so it stands out. */
+.btn-run {
+  background: var(--green);
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-run:hover {
+  background: #00e639;
+}
+
+.btn-reset {
+  border-color: var(--green-dim);
+  color: var(--green-dim);
+}
+
+.hint {
+  margin: 1rem 0 0;
+  font-size: 0.75rem;
+  color: var(--green-dim);
+}
+
+/* ---------- 7. Telemetry feed ---------- */
+.telemetry {
+  margin-top: 1rem;
+  min-height: 8.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--green-deep);
+  font-size: 0.8rem;
+  color: var(--green-dim);
+  overflow-x: auto;
+}
+
+.telemetry p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.telemetry p:last-child {
+  color: var(--green); /* The newest line is the brightest. */
+}
+
+/* ---------- 8. Thesis ---------- */
+.steps h2,
+.about h2 {
+  font-size: 1.75rem;
+}
+
+.steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
   display: grid;
-  place-items: center;
-  font-family: var(--serif);
-  font-weight: 900;
-  color: var(--green-deep);
-  box-shadow: inset 0 0 0 4px var(--mint), inset 0 0 0 5px var(--green);
-  animation: fly 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
-@keyframes fly {
-  0% { transform: translate(0, 0) rotate(0) scale(0.6); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; }
-}
-@keyframes shake {
-  25% { transform: translateX(-3px) rotate(-0.5deg); }
-  75% { transform: translateX(3px) rotate(0.5deg); }
+.steps li {
+  border: 1px solid var(--green-deep);
+  padding: 1.25rem;
 }
 
-/* Como funciona */
-.steps, .about { max-width: 60rem; margin: 0 auto; padding: 3rem 0; border-top: 1px solid var(--line); }
-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1.5rem; }
-.steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
-.steps li { padding: 1.25rem; border: 2px solid var(--ink); background: #fffaf0; box-shadow: 6px 6px 0 var(--ink); }
-.steps .num { font-size: 0.8rem; color: var(--brass); font-weight: 700; }
-.steps h3 { font-family: var(--serif); margin: 0.3rem 0; font-size: 1.3rem; }
-.steps p { margin: 0; font-size: 0.9rem; }
-.about p { max-width: 40rem; }
+.num {
+  font-size: 0.8rem;
+  color: var(--green-dim);
+}
 
-.footer { text-align: center; padding: 2rem 1rem; font-size: 0.8rem; border-top: 1px solid var(--line); }
+.steps h3 {
+  font-size: 1.1rem;
+  margin-top: 0.4rem;
+}
 
+.steps p {
+  font-size: 0.9rem;
+}
+
+/* ---------- 9. Manifesto ---------- */
+.about p {
+  max-width: 68ch;
+  font-family: var(--font-serif);
+}
+
+/* ---------- 10. Footer ---------- */
+.footer {
+  padding: 2rem 0;
+  font-size: 0.8rem;
+  color: var(--green-dim);
+}
+
+/* ---------- 11. Animation ---------- */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Respect users who ask their system to reduce motion. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bill, .machine.shake { animation-duration: 0.01s; }
+  .cursor { animation: none; }
+  .led { transition: none; }
 }
