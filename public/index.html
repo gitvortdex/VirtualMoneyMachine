@@ -1,98 +1,144 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Máquina de Dinheiro Virtual</title>
-  <meta name="description" content="Uma máquina de dinheiro de brincadeira. Clique, imprima notas fictícias e veja o saldo crescer." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>" />
+  <title>VMM-01 — Autonomous Value-Loop Prototype</title>
+  <meta name="description" content="VMM-01 is an experimental prototype of a self-sustaining value loop and a study in decentralized, privacy-respecting systems. Open-source research sandbox. No financial promises." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Favicon: a terminal prompt (">_"), URL-encoded so it is valid inside an attribute. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='12' y='68' font-size='56' font-family='monospace' fill='%2300FF41'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: editorial serif for statements, sober monospace for system output. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <span class="brand">VMM<span class="dot">•</span></span>
-    <nav>
-      <a href="#maquina">Máquina</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#sobre">Sobre</a>
+    <span class="brand">VMM-01<span class="cursor" aria-hidden="true">_</span></span>
+    <nav aria-label="Primary">
+      <a href="#module">Module</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#manifesto">Manifesto</a>
     </nav>
   </header>
 
   <main>
+    <!-- HERO: states the project's identity in one screen. -->
     <section class="hero">
-      <p class="eyebrow">Edição de brincadeira · 100% fictícia</p>
-      <h1>Máquina de<br /><em>Dinheiro Virtual</em></h1>
-      <p class="lead">Aperte o botão, ouça o motor girar e veja notas que não valem nada saírem voando. Diversão garantida, inflação zero.</p>
+      <p class="eyebrow">Experimental prototype · Open-source research sandbox</p>
+      <h1>Virtual Money Machine<br /><em>VMM-01</em></h1>
+      <p class="lead">
+        An autonomous value-loop prototype and a study in decentralized systems.
+        No machine is eternal in the absolute sense, yet every well-engineered
+        system can be perpetual within a window of time: it feeds its own loop,
+        covers its own maintenance, and yields a surplus to its operator.
+      </p>
     </section>
 
-    <section id="maquina" class="machine-wrap" aria-label="Máquina de dinheiro">
+    <!-- INTERACTIVE MODULE: the simulation. All values are simulated. -->
+    <section id="module" class="machine-wrap" aria-label="Value-loop simulation module">
       <div class="machine">
         <div class="machine-head">
           <span class="led" id="led" aria-hidden="true"></span>
-          <span class="model">MODELO VMM-01</span>
+          <span class="model">VMM-01 // SIMULATION MODULE</span>
         </div>
 
         <div class="display" aria-live="polite">
-          <span class="label">SALDO VIRTUAL</span>
-          <output id="balance" class="balance">V$ 0</output>
-          <span class="sub"><span id="notes">0</span> notas impressas</span>
-        </div>
-
-        <div class="slot" aria-hidden="true">
-          <div class="slot-mouth"></div>
+          <span class="label">SURPLUS OUTPUT</span>
+          <output id="surplus" class="balance">SLU 0</output>
+          <span class="sub">
+            Loop reserve: <span id="reserve">SLU 0</span> ·
+            Cycles: <span id="cycles">0</span>
+          </span>
         </div>
 
         <div class="controls">
           <label class="denom">
-            <span>Valor da nota</span>
+            <span>Simulated Liquidity Unit (SLU) per cycle</span>
             <select id="denomination">
-              <option value="1">V$ 1</option>
-              <option value="10">V$ 10</option>
-              <option value="100" selected>V$ 100</option>
-              <option value="1000">V$ 1.000</option>
+              <option value="1">SLU 1</option>
+              <option value="10">SLU 10</option>
+              <option value="100" selected>SLU 100</option>
+              <option value="1000">SLU 1,000</option>
             </select>
           </label>
-          <button id="print" class="btn-print" type="button">Imprimir</button>
-          <button id="reset" class="btn-reset" type="button">Zerar</button>
+          <button id="run" class="btn-run" type="button">Execute Cycle</button>
+          <button id="reset" class="btn-reset" type="button">System Reset</button>
         </div>
+
+        <p class="hint">Keyboard: press Space to execute a cycle.</p>
       </div>
-      <div id="bills" class="bills" aria-hidden="true"></div>
+
+      <!-- Telemetry feed: the latest system events appear here. -->
+      <div id="telemetry" class="telemetry" role="log" aria-label="System telemetry"></div>
     </section>
 
-    <section id="como-funciona" class="steps">
-      <h2>Como funciona</h2>
+    <!-- THESIS: how the loop works and where the vision points. -->
+    <section id="thesis" class="steps">
+      <h2>Thesis</h2>
       <ol>
         <li>
           <span class="num">01</span>
-          <h3>Escolha a nota</h3>
-          <p>De V$ 1 a V$ 1.000. A moeda é o Virtual (V$), aceita em lugar nenhum.</p>
+          <h3>The self-sustaining loop</h3>
+          <p>
+            Each cycle produces an output. A fixed share returns to the loop as
+            a maintenance reserve; the remainder is surplus for the operator.
+            Perpetual here means a process that regenerates itself, not one
+            that never ends.
+          </p>
         </li>
         <li>
           <span class="num">02</span>
-          <h3>Aperte imprimir</h3>
-          <p>Ou use a barra de espaço. A máquina não cansa, não pede pausa e não paga impostos.</p>
+          <h3>Feedback and maintenance</h3>
+          <p>
+            Durability comes from simplicity and from feedback. A simple
+            process that pays for its own upkeep outlasts a complex one that
+            depends on constant outside intervention.
+          </p>
         </li>
         <li>
           <span class="num">03</span>
-          <h3>Fique “rico”</h3>
-          <p>Seu saldo fica guardado no navegador. Feche a aba e volte depois: a fortuna continua lá.</p>
+          <h3>On-ramps and off-ramps</h3>
+          <p>
+            The long-term direction is research into sovereign infrastructure:
+            peer-to-peer rails, non-custodial workflows, pseudonymity and
+            privacy-preserving tools that let value move in and out of a
+            system with minimal friction.
+          </p>
         </li>
       </ol>
     </section>
 
-    <section id="sobre" class="about">
-      <h2>Sobre</h2>
-      <p>Este é um site estático simples, feito com HTML, CSS e JavaScript, sem dependências e hospedado no Netlify. Nenhum dinheiro real é criado, guardado ou transferido.</p>
+    <!-- MANIFESTO: honest scope statement. -->
+    <section id="manifesto" class="about">
+      <h2>Manifesto</h2>
+      <p>
+        This project is driven by real ambition: the builder's urge to pursue
+        disruptive ideas, inspired by the old dream of the perpetual motion
+        machine and by open-source "money printer" repositories. Ambition is
+        not a promise. Nothing here guarantees returns, yield or outcomes of
+        any kind.
+      </p>
+      <p>
+        The current deployment is an open-source, experimental front-end
+        sandbox. It creates, stores and transfers no real money, carries zero
+        financial liability, and offers no financial advice. It is written for
+        thinkers, developers and sovereign individuals who value
+        decentralization, privacy, consent and open knowledge, and who
+        understand that asymmetric risk is part of the territory.
+      </p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Virtual Money Machine · Dinheiro de mentira, sorrisos de verdade.</p>
+    <p>© <span id="year"></span> VMM-01 · Experimental software. Not financial advice. No guarantees.</p>
   </footer>
 
   <script src="script.js"></script>
 </body>
-</html>
+    </html>
