@@ -1,0 +1,196 @@
+:root {
+  --paper: #f3eee1;
+  --ink: #1d2a1f;
+  --green: #2f6b3c;
+  --green-deep: #1f4a29;
+  --mint: #cfe3c4;
+  --brass: #c9973b;
+  --red: #c4402f;
+  --line: rgba(29, 42, 31, 0.18);
+  --mono: "Space Mono", ui-monospace, monospace;
+  --serif: "Fraunces", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(29, 42, 31, 0.08) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+/* Topo */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; letter-spacing: 0.15em; }
+.brand .dot { color: var(--brass); }
+.topbar nav { display: flex; gap: 1.5rem; font-size: 0.85rem; }
+.topbar nav a { text-decoration: none; border-bottom: 1px solid transparent; }
+.topbar nav a:hover { border-color: currentColor; }
+
+main { padding: 0 clamp(1rem, 5vw, 4rem); }
+
+/* Hero */
+.hero { max-width: 60rem; margin: 4rem auto 2rem; text-align: center; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding: 0.3rem 0.8rem;
+  border: 1px dashed var(--green);
+  color: var(--green);
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  margin: 1.25rem 0;
+  letter-spacing: -0.02em;
+}
+h1 em { color: var(--green); font-style: italic; }
+.lead { max-width: 36rem; margin: 0 auto; font-size: 1rem; }
+
+/* Máquina */
+.machine-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 5rem;
+}
+.machine {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 26rem);
+  background: linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  color: var(--paper);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.15),
+    0 0 0 4px var(--ink),
+    10px 12px 0 4px var(--ink);
+}
+.machine.shake { animation: shake 0.25s linear; }
+
+.machine-head { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.2em; }
+.led {
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  background: #4d3b1b;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3);
+  transition: background 0.1s;
+}
+.led.on { background: #ffd35c; box-shadow: 0 0 12px #ffd35c; }
+
+.display {
+  margin: 1rem 0;
+  background: #0e1a10;
+  border: 3px solid var(--ink);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+  color: #9ef0a4;
+  text-shadow: 0 0 8px rgba(158, 240, 164, 0.5);
+}
+.display .label { font-size: 0.65rem; letter-spacing: 0.25em; opacity: 0.7; text-align: left; }
+.balance { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 700; word-break: break-all; }
+.display .sub { font-size: 0.75rem; opacity: 0.7; }
+
+.slot { display: flex; justify-content: center; margin: 1rem 0; }
+.slot-mouth {
+  width: 80%; height: 0.8rem;
+  background: var(--ink);
+  border-radius: 1rem;
+  box-shadow: inset 0 3px 4px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.denom { grid-column: 1 / -1; display: grid; gap: 0.3rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.denom select {
+  font: inherit; font-size: 0.95rem;
+  padding: 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+button:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.btn-print { background: var(--brass); color: var(--ink); }
+.btn-reset { background: var(--paper); color: var(--red); }
+
+/* Notas voando */
+.bills { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.bill {
+  position: absolute;
+  left: 50%; top: 52%;
+  width: 7rem; height: 3.2rem;
+  margin-left: -3.5rem;
+  background: var(--mint);
+  border: 2px solid var(--green-deep);
+  border-radius: 0.25rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 900;
+  color: var(--green-deep);
+  box-shadow: inset 0 0 0 4px var(--mint), inset 0 0 0 5px var(--green);
+  animation: fly 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes fly {
+  0% { transform: translate(0, 0) rotate(0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+@keyframes shake {
+  25% { transform: translateX(-3px) rotate(-0.5deg); }
+  75% { transform: translateX(3px) rotate(0.5deg); }
+}
+
+/* Como funciona */
+.steps, .about { max-width: 60rem; margin: 0 auto; padding: 3rem 0; border-top: 1px solid var(--line); }
+h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1.5rem; }
+.steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.steps li { padding: 1.25rem; border: 2px solid var(--ink); background: #fffaf0; box-shadow: 6px 6px 0 var(--ink); }
+.steps .num { font-size: 0.8rem; color: var(--brass); font-weight: 700; }
+.steps h3 { font-family: var(--serif); margin: 0.3rem 0; font-size: 1.3rem; }
+.steps p { margin: 0; font-size: 0.9rem; }
+.about p { max-width: 40rem; }
+
+.footer { text-align: center; padding: 2rem 1rem; font-size: 0.8rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bill, .machine.shake { animation-duration: 0.01s; }
+}
