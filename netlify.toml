@@ -1,0 +1,6 @@
+# The repository currently contains no application code, framework or
+# package manager, so there is nothing to compile. Netlify publishes the
+# repository root as-is. Once app code is added, set `command` and `publish`
+# to match its build (e.g. command = "npm run build", publish = "dist").
+[build]
+  publish = "."
